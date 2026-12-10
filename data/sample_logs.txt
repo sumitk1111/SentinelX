@@ -1,0 +1,6 @@
+2026-12-09 10:00:00 INFO User login successful
+2026-12-09 10:05:00 WARNING Failed login attempt
+2026-12-09 10:06:00 WARNING Failed login attempt
+2026-12-09 10:07:00 WARNING Failed login attempt
+2026-12-09 10:10:00 INFO User logout successful
+2026-12-09 10:15:00 ERROR Unauthorized access detected
