@@ -1,65 +1,87 @@
+# SentinelX — AI Handover
 
-# SentinelX — AI Handover Document
+You are continuing an existing Python cybersecurity learning project called SentinelX.
 
-## 1. Project Name
-SentinelX
+## Important
 
-## 2. Project Overview
-SentinelX is a Python-based defensive cybersecurity project focused on log analysis, suspicious activity identification, and threat detection.
+The project is completed through Step 17. Continue from Step 18.
 
-## 3. Technology
-- Python
-- Visual Studio Code
-- Windows
-- Git and GitHub
+Do not restart the project or unnecessarily rewrite working features.
 
-## 4. Project Location
-Local folder: C:\Users\Dell\sentinelx
+## Project Details
 
-## 5. Project Structure
+- Project: SentinelX
+- Language: Python 3
+- Editor: VS Code
+- OS: Windows
+- Local folder: `C:\Users\Dell\sentinelx`
+- Git branch: `main`
+
+## Current Features
+
+1. Security log reading.
+2. INFO, WARNING, ERROR classification.
+3. Event counting.
+4. Failed login detection.
+5. Unauthorized access detection.
+6. Basic threshold-based threat detection.
+7. MEDIUM and HIGH alerts.
+8. Terminal SOC dashboard.
+9. User activity statistics.
+10. Text security reports.
+11. JSON security reports.
+
+## Current Detection Rules
+
+- 3 or more failed logins: MEDIUM alert.
+- 3 or more ERROR events: HIGH alert.
+- One or more unauthorized access events: HIGH alert.
+
+## Current Project Structure
+
+```text
 sentinelx/
-├── main.py
 ├── data/
+│   └── sample_logs.txt
 ├── docs/
-│   ├── MASTER_CONTEXT.md
-│   ├── PROGRESS.md
-│   ├── CHANGELOG.md
-│   ├── ROADMAP.md
-│   └── AI_HANDOVER.md
-└── README.md
+├── reports/
+│   ├── security_report.txt
+│   └── security_report.json
+├── main.py
+├── README.md
+└── AI_HANDOVER.md
+```
 
-## 6. Work Completed
-- Python project setup
-- Log file handling
-- Log analysis
-- INFO, WARNING, ERROR classification
-- Failed login counting
-- Structured analysis results
-- Started separate threat detection development
-- GitHub repository setup
-- Project documentation setup
+## Current Report Behavior
 
-## 7. Current Development Position
-Previous development conversation reached Step 12.
-Documentation and GitHub organization are being prepared.
-The exact implementation status of Step 12 must be checked by inspecting main.py and other project files.
+Both report files are overwritten each time SentinelX runs.
 
-## 8. Important Development Rules
-- Work step by step.
-- Explain each step before implementation.
-- Do not skip steps.
-- Provide complete code when requested.
-- Test each feature.
-- Keep documentation updated.
-- Explain terminal commands clearly.
-- Push completed milestones to GitHub.
+Timestamped report history has not yet been implemented.
 
-## 9. Immediate Next Task
-Inspect the existing source code and verify the current threat detection implementation before continuing development.
+## Current Position
 
-## 10. Instructions for the Next AI
-You are helping develop SentinelX.
-First read this document, MASTER_CONTEXT.md, PROGRESS.md, and ROADMAP.md.
-Inspect the existing code before modifying anything.
-Continue from the actual verified project state.
-Do not unnecessarily restart or rebuild completed features.
+Step 17 completed and tested.
+
+## Next Step
+
+Step 18 — Report History and Timestamped Reports.
+
+## Development Preferences
+
+- Explain steps in simple language.
+- Provide complete code when appropriate.
+- Move efficiently through milestones.
+- Avoid unnecessary repetition.
+- Explain important code changes.
+- Test before marking features complete.
+- Update documentation after milestones.
+
+## Git Workflow
+
+```powershell
+git add .
+git commit -m "SentinelX milestone update"
+git push origin main
+```
+
+Always check `git status` before committing.

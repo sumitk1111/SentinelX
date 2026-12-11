@@ -1,36 +1,44 @@
+# SentinelX Roadmap
 
-# SentinelX — Development Roadmap
+## Phase 1 — Core Log Analysis
 
-## Phase 1: Core Foundation
-- [x] Python project setup
-- [x] Log file handling
-- [x] Log analysis
-- [x] Severity classification
-- [x] Failed login counting
+- [x] Project setup
+- [x] Read security logs
+- [x] Classify log severity
+- [x] Count security events
+- [x] Detect failed login attempts
+- [x] Detect unauthorized access
+- [x] Generate security alerts
 
-## Phase 2: Threat Detection
-- [x] Structured analysis results
-- [ ] Complete threat detection engine
-- [ ] Detect suspicious login patterns
-- [ ] Integrate threat detection with main.py
-- [ ] Test detection results
+## Phase 2 — Reporting and Dashboard
 
-## Phase 3: Reporting
-- [ ] Improve terminal reports
-- [ ] Add clear threat summaries
-- [ ] Add timestamps and useful event details
+- [x] Terminal SOC dashboard
+- [x] User activity statistics
+- [x] Text report generation
+- [x] JSON report generation
 
-## Phase 4: Advanced Features
-- [ ] Configurable detection rules
-- [ ] Additional log analysis capabilities
-- [ ] Better error handling
-- [ ] Automated testing
+## Phase 3 — Improved Monitoring
 
-## Phase 5: Project Quality
-- [ ] Organize source code into modules
-- [ ] Write project documentation
-- [ ] Prepare GitHub README
-- [ ] Perform complete project testing
+- [ ] Step 18: Report history and timestamped reports
+- [ ] Step 19: Security event filtering
+- [ ] Step 20: Interactive SOC dashboard
 
-## Long-Term Goal
-Develop SentinelX into a well-organized defensive cybersecurity log-analysis and threat-monitoring project.
+## Phase 4 — Advanced Features
+
+- [ ] Improved detection logic
+- [ ] Better event analysis
+- [ ] Configurable detection thresholds
+- [ ] Improved error handling
+
+## Phase 5 — Project Quality
+
+- [ ] Unit testing
+- [ ] Code organization into modules
+- [ ] Improved documentation
+- [ ] Final project demonstration
+
+## Current Status
+
+Completed through Step 17.
+
+Next: Step 18.

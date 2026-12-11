@@ -1,55 +1,80 @@
-
 # SentinelX — Master Project Context
 
-## 1. Project Overview
-SentinelX is a Python-based cybersecurity project focused on analyzing log data and identifying suspicious activity.
+## Project Overview
 
-## 2. Development Environment
-- Language: Python
+SentinelX is a Python-based defensive cybersecurity log analysis and mini Security Operations Center (SOC) project.
+
+Its purpose is to analyze security logs, identify suspicious events, generate alerts, display activity statistics, and create security reports.
+
+## Environment
+
+- Operating system: Windows
 - Editor: Visual Studio Code
-- Operating System: Windows
-- Version Control: Git and GitHub
-- Virtual Environment: venv
+- Language: Python 3
+- Version control: Git and GitHub
+- Local directory: `C:\Users\Dell\sentinelx`
 
-## 3. Current Project Structure
+## Current Architecture
 
-```text
-sentinelx/
-├── .git/
-├── data/
-├── docs/
-│   ├── MASTER_CONTEXT.md
-│   ├── PROGRESS.md
-│   ├── CHANGELOG.md
-│   └── ROADMAP.md
-└── main.py
-```
+The main application is contained in `main.py`.
 
-## 4. Implemented Work
-- Log analysis
-- Log classification by severity
-- Failed login counting
-- Structured analysis results
-- Separate threat detection development
+Current functions include:
 
-## 5. Development Rules
-- Build SentinelX step by step.
-- Test each feature before moving forward.
-- Keep code organized and readable.
-- Document important changes.
-- Track project progress using GitHub.
-- Never upload passwords, API keys, or private logs.
+- `start_sentinelx()`
+- `read_logs()`
+- `analyze_logs(logs)`
+- `detect_threats(results)`
+- `display_dashboard(results, alerts)`
+- `generate_text_report(results, alerts)`
+- `generate_json_report(results, alerts)`
+- `main()`
 
-## 6. Current Status
-The project has progressed through the initial log-analysis and threat-detection stages.
+## Completed Features
 
-The exact current implementation should be verified against the latest source code before adding new features.
+- Log reading
+- Event classification
+- Event counting
+- Failed login detection
+- Unauthorized access detection
+- Basic threshold-based threat detection
+- Security alert generation
+- Terminal SOC dashboard
+- Text report generation
+- JSON report generation
 
-## 7. Continuation Instructions
-Before making changes:
-1. Inspect the current source code.
-2. Confirm the last completed step.
-3. Explain the next step.
-4. Implement and test the feature.
-5. Update project documentation.
-6. Commit and push changes to GitHub.
+## Detection Rules
+
+- 3 or more failed login attempts: MEDIUM
+- 3 or more ERROR events: HIGH
+- At least one unauthorized access event: HIGH
+
+## Report Files
+
+- `reports/security_report.txt`
+- `reports/security_report.json`
+
+Both files currently represent the latest analysis and are overwritten on subsequent runs.
+
+## Current Milestone
+
+Step 17 completed.
+
+## Next Development Task
+
+Step 18 — Report History and Timestamped Reports.
+
+## Development Guidelines
+
+1. Explain new concepts clearly.
+2. Provide complete updated code when requested.
+3. Work in manageable milestones.
+4. Test changes before marking steps complete.
+5. Update documentation after major milestones.
+6. Keep the project focused on defensive cybersecurity.
+7. Commit and push meaningful milestones to GitHub.
+
+## Instructions for the Next AI Session
+
+Read this file, `README.md`, `PROGRESS.md`, `CHANGELOG.md`, and `ROADMAP.md` before continuing.
+
+Continue from Step 18. Do not repeat completed work unnecessarily.

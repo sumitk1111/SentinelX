@@ -1,28 +1,41 @@
+# SentinelX Changelog
 
-# SentinelX — Changelog
+All important project changes are recorded here.
 
-All notable project changes are recorded here.
+## Milestone 1 — Step 17
 
-## December 2026
+### Added
+- Initial SentinelX Python project structure.
+- Security log reading.
+- INFO, WARNING, and ERROR classification.
+- Failed login counting.
+- Unauthorized access detection.
+- Basic threshold-based threat detection.
+- MEDIUM and HIGH security alerts.
+- Terminal SOC dashboard.
+- User activity statistics.
+- Text report generation.
+- JSON report generation.
 
-### Project Setup
-- Created the Python project.
-- Set up Git and GitHub version control.
-- Added a `.gitignore` file to exclude the virtual environment.
-
-### Log Analysis
-- Added log file analysis.
-- Added INFO, WARNING, and ERROR classification.
-- Added failed login counting.
-- Added structured analysis results.
-
-### Threat Detection
-- Started developing a separate threat detection engine.
-- Further implementation details will be recorded after verifying the code.
+### Reports
+- Added `security_report.txt`.
+- Added `security_report.json`.
 
 ### Documentation
-- Created the docs folder.
-- Added MASTER_CONTEXT.md.
-- Added PROGRESS.md.
-- Added CHANGELOG.md.
-- Added ROADMAP.md.
+- Updated README.
+- Updated project progress.
+- Updated project context and roadmap.
+
+### Status
+Step 17 completed.
+
+## Upcoming
+
+### Step 18
+Report history and timestamped reports.
+
+### Step 19
+Security event filtering.
+
+### Step 20
+Interactive SOC dashboard.
