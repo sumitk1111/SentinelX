@@ -1,3 +1,4 @@
+venv/
 __pycache__/
 .pytest_cache/
 data/live_logs.txt

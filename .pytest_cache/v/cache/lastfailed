@@ -1,0 +1,3 @@
+{
+  "tests/test_monitor.py::test_poll_returns_only_new_lines": true
+}
