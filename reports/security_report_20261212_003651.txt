@@ -1,0 +1,22 @@
+
+========================================
+          SENTINELX SECURITY REPORT
+========================================
+
+Generated: 2026-12-12 00:36:51
+
+LOG ANALYSIS
+Total logs: 6
+INFO: 2
+WARNING: 3
+ERROR: 1
+
+USER ACTIVITY
+Successful logins: 1
+Failed logins: 3
+Logouts: 1
+Unauthorized events: 1
+
+SECURITY ALERTS
+[MEDIUM] Repeated failed login attempts detected
+[HIGH] Unauthorized access activity detected

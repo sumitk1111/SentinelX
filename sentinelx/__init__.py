@@ -1,0 +1,1 @@
+"""SentinelX: a security log analyzer and mini SOC tool."""

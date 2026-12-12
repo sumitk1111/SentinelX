@@ -1,98 +1,105 @@
-# SentinelX 🔐
+# SentinelX
 
-**A Python-Based Security Log Analyzer and Mini SOC Tool**
-
-SentinelX is a beginner-friendly defensive cybersecurity project that analyzes security logs, identifies suspicious activity, generates security alerts, and creates reports.
+A Python security log analyzer and mini SOC tool. It reads security logs, detects suspicious activity, raises alerts, and writes reports. It can run once on a log file, watch a log live, or show a desktop dashboard. Built for education.
 
 ## Features
+- Log analysis (INFO / WARNING / ERROR counts, user activity stats)
+- Threshold-based alerts (MEDIUM / HIGH) with configurable rules
+- Failed login spike detection (many failures in a short time)
+- Terminal SOC dashboard and a Tkinter desktop dashboard
+- Event filtering by level and keyword
+- Live log monitoring with a log simulator
+- Text and JSON reports with timestamped history
+- Automated tests (pytest)
 
-- Security log reading and analysis
-- INFO, WARNING, and ERROR classification
-- Failed login detection
-- Unauthorized access detection
-- Threshold-based threat detection
-- HIGH and MEDIUM security alerts
-- Terminal SOC dashboard
-- User activity statistics
-- Text security reports
-- JSON security reports
+## Requirements
+Python 3.8 or newer. The GUI uses Tkinter, which ships with Python. Tests need pytest (`pip install pytest`).
 
-## Technology Stack
+## Usage
+```bash
+python main.py                              # analyze data/sample_logs.txt
+python main.py --level WARNING              # also list only WARNING events
+python main.py --keyword login              # also list events containing "login"
+python dashboard.py                         # desktop dashboard
+python monitor.py                           # watch data/live_logs.txt live
+python monitor.py --save-report             # save reports when monitoring stops
+python simulate_logs.py --clear --attack    # write fake events (run in a second terminal)
+python -m pytest                            # run the tests
+```
 
-- Python 3
-- JSON
-- pathlib
-- datetime
-- Git and GitHub
+## Detection Rules
+| Rule | Severity | Config key (default) |
+|---|---|---|
+| Failed logins reach the threshold | MEDIUM | `failed_login_threshold` (3) |
+| ERROR events reach the threshold | HIGH | `error_threshold` (3) |
+| Unauthorized access events reach the threshold | HIGH | `unauthorized_threshold` (1) |
+| Failed logins within a time window | HIGH | `spike_threshold` (3) in `spike_window_minutes` (5) |
+
+Edit `config.json` to change a rule. Missing or invalid values fall back to the defaults.
+
+System status: CRITICAL if any HIGH alert, WARNING if any MEDIUM alert, otherwise NORMAL.
+
+## Reports
+Each run saves `reports/security_report_<YYYYMMDD_HHMMSS>.txt` and `.json`.
+`security_report.txt` and `security_report.json` always hold the latest run.
+
+## Log Format
+```text
+2026-12-09 10:05:00 WARNING Failed login attempt
+```
+Date, time, level (INFO / WARNING / ERROR), then the message.
 
 ## Project Structure
-
 ```text
 sentinelx/
+├── sentinelx/
+│   ├── config.py        paths, default thresholds, config loading
+│   ├── analysis.py      reading, counting, filtering, spike peak
+│   ├── detection.py     alert rules and system status
+│   ├── reports.py       text and JSON reports
+│   ├── display.py       terminal output
+│   └── cli.py           command line options and main()
 ├── data/
-│   └── sample_logs.txt
-├── docs/
-│   ├── MASTER_CONTEXT.md
-│   ├── PROGRESS.md
-│   ├── CHANGELOG.md
-│   └── ROADMAP.md
 ├── reports/
-│   ├── security_report.txt
-│   └── security_report.json
+├── tests/
+├── docs/
 ├── main.py
-├── README.md
-└── AI_HANDOVER.md
+├── monitor.py
+├── dashboard.py
+├── simulate_logs.py
+└── config.json
 ```
 
-## Installation
-
-Clone the repository:
-
-```bash
-git clone YOUR_REPOSITORY_URL
-```
-
-Enter the project folder:
-
-```bash
-cd sentinelx
-```
-
-Run SentinelX:
-
-```bash
-python main.py
-```
-
-## Current Detection Rules
-
-| Detection | Severity |
+## Development Steps
+| Step | What was built |
 |---|---|
-| 3 or more failed logins | MEDIUM |
-| 3 or more ERROR events | HIGH |
-| Unauthorized access event | HIGH |
+| 1 | Project setup and Python environment |
+| 2 | Sample log file |
+| 3 | Log reading |
+| 4 | INFO / WARNING / ERROR classification |
+| 5 | Event counting |
+| 6 | Failed login detection |
+| 7 | Unauthorized access detection |
+| 8 | User activity stats |
+| 9 | Threshold-based detection rules |
+| 10 | MEDIUM / HIGH alerts |
+| 11 | Terminal SOC dashboard |
+| 12 | System status |
+| 13 | Text security report |
+| 14 | JSON security report |
+| 15 | Git and GitHub setup |
+| 16 | Project documentation |
+| 17 | Milestone 1 complete |
+| 18 | Timestamped report history |
+| 19 | Event filtering (`--level`, `--keyword`) |
+| 20 | Tkinter desktop dashboard |
+| 21 | Configurable thresholds (`config.json`) |
+| 22 | Failed login spike detection |
+| 23 | Automated tests (pytest) |
+| 24 | Live log monitor and log simulator |
+| 25 | Modular package structure |
 
-These are basic threshold-based detection rules, not a complete intrusion detection system.
+## Status
+Completed through Step 25.
 
-## Generated Reports
-
-SentinelX generates:
-
-- `reports/security_report.txt`
-- `reports/security_report.json`
-
-The current implementation overwrites the latest report files on each run.
-
-## Project Status
-
-**Completed through Step 17.**
-
-Next milestone: Step 18 — Report History and Timestamped Reports.
-
-## Project Scope
-
-SentinelX is an educational defensive cybersecurity project. It is designed for log analysis, security monitoring concepts, and basic threat detection.
-
-## Author
-
-Developed as a learning project.
+Educational defensive security project.

@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+data/live_logs.txt
+reports/security_report_*.txt
+reports/security_report_*.json

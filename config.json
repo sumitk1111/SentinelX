@@ -1,0 +1,7 @@
+{
+    "failed_login_threshold": 3,
+    "error_threshold": 3,
+    "unauthorized_threshold": 1,
+    "spike_window_minutes": 5,
+    "spike_threshold": 3
+}

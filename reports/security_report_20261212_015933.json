@@ -1,0 +1,21 @@
+{
+    "project": "SentinelX",
+    "report_generated": "2026-12-12T01:59:33",
+    "system_status": "NORMAL",
+    "log_analysis": {
+        "total": 6,
+        "info": 2,
+        "warning": 3,
+        "error": 1,
+        "failed_logins": 3,
+        "unauthorized": 1,
+        "successful_logins": 1,
+        "logouts": 1
+    },
+    "alert_summary": {
+        "total_alerts": 0,
+        "high_alerts": 0,
+        "medium_alerts": 0
+    },
+    "security_alerts": []
+}

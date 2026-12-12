@@ -1,7 +1,8 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-from main import read_logs, analyze_logs, detect_threats, filter_logs
+from sentinelx.analysis import analyze_logs, filter_logs, read_logs
+from sentinelx.detection import detect_threats, get_status
 
 # Palette
 BG = "#ffffff"
@@ -9,7 +10,6 @@ SURFACE = "#f5f5f7"
 BORDER = "#e8e8ec"
 TEXT = "#1d1d1f"
 MUTED = "#86868b"
-
 FONT = "Segoe UI"
 MONO = "Consolas"
 
@@ -42,14 +42,6 @@ STATS = [
 ]
 
 MAX_ALERTS = 5
-
-
-def get_status(alerts):
-    if any(alert["severity"] == "HIGH" for alert in alerts):
-        return "CRITICAL"
-    if any(alert["severity"] == "MEDIUM" for alert in alerts):
-        return "WARNING"
-    return "NORMAL"
 
 
 class SentinelXDashboard:
