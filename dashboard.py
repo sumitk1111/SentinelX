@@ -470,7 +470,7 @@ class SentinelXDashboard:
 
         self.keyword_var.trace_add("write", lambda *_args: self._schedule_filter())
 
-        # Terminal Listbox Area
+        # terminal Listbox Area
         term_wrap = tk.Frame(
             log_card,
             bg=TERMINAL_BG,
