@@ -1,10 +1,14 @@
+import re
+from collections import Counter
 from datetime import datetime, timedelta
 
 from . import config
 
+FIELD_PATTERN = re.compile(r"\b(user|ip)=(\S+)")
 
-def read_logs():
-    with open(config.LOG_FILE, "r") as file:
+
+def read_logs(path=None):
+    with open(path or config.LOG_FILE, "r") as file:
         return file.readlines()
 
 
@@ -23,16 +27,12 @@ def parse_log_time(log):
         return None
 
 
-def find_failed_login_peak(logs, window_minutes):
-    times = []
+def parse_log_fields(log):
+    return {key: value for key, value in FIELD_PATTERN.findall(log)}
 
-    for log in logs:
-        if "Failed login attempt" in log:
-            log_time = parse_log_time(log)
-            if log_time:
-                times.append(log_time)
 
-    times.sort()
+def peak_in_window(times, window_minutes):
+    times = sorted(times)
 
     window = timedelta(minutes=window_minutes)
     peak = 0
@@ -44,6 +44,64 @@ def find_failed_login_peak(logs, window_minutes):
         peak = max(peak, end - start + 1)
 
     return peak
+
+
+def find_failed_login_peak(logs, window_minutes):
+    times = []
+
+    for log in logs:
+        if "Failed login attempt" in log:
+            log_time = parse_log_time(log)
+            if log_time:
+                times.append(log_time)
+
+    return peak_in_window(times, window_minutes)
+
+
+def find_ip_bruteforce(logs, window_minutes):
+    times_by_ip = {}
+
+    for log in logs:
+        if "Failed login attempt" not in log:
+            continue
+
+        ip = parse_log_fields(log).get("ip")
+        log_time = parse_log_time(log)
+
+        if ip and log_time:
+            times_by_ip.setdefault(ip, []).append(log_time)
+
+    return {
+        ip: peak_in_window(times, window_minutes)
+        for ip, times in times_by_ip.items()
+    }
+
+
+def rank(counter, top_n):
+    ranked = sorted(counter.items(), key=lambda item: (-item[1], item[0]))
+    return ranked[:top_n]
+
+
+def find_top_offenders(logs, top_n=5):
+    ips = Counter()
+    users = Counter()
+
+    for log in logs:
+        if "Failed login attempt" not in log:
+            continue
+
+        fields = parse_log_fields(log)
+
+        if "ip" in fields:
+            ips[fields["ip"]] += 1
+
+        if "user" in fields:
+            users[fields["user"]] += 1
+
+    return {
+        "ips": rank(ips, top_n),
+        "users": rank(users, top_n),
+    }
 
 
 def analyze_logs(logs):
