@@ -9,7 +9,7 @@ def make_timestamp():
     return datetime.now().strftime("%Y%m%d_%H%M%S")
 
 
-def generate_text_report(results, alerts, timestamp):
+def generate_text_report(results, alerts, timestamp, offenders=None):
     report_time = datetime.now().strftime(
         "%Y-%m-%d %H:%M:%S"
     )
@@ -45,6 +45,19 @@ SECURITY ALERTS
     else:
         report += "No suspicious activity detected.\n"
 
+    if offenders and (offenders["ips"] or offenders["users"]):
+        report += "\nTOP FAILED LOGIN SOURCES\n"
+
+        if offenders["ips"]:
+            report += "By IP address:\n"
+            for ip, count in offenders["ips"]:
+                report += f"  {ip}: {count}\n"
+
+        if offenders["users"]:
+            report += "By username:\n"
+            for user, count in offenders["users"]:
+                report += f"  {user}: {count}\n"
+
     config.REPORT_DIR.mkdir(exist_ok=True)
 
     history_file = config.REPORT_DIR / f"security_report_{timestamp}.txt"
@@ -57,7 +70,7 @@ SECURITY ALERTS
     return history_file
 
 
-def generate_json_report(results, alerts, timestamp):
+def generate_json_report(results, alerts, timestamp, offenders=None):
     high_alerts = sum(
         1 for alert in alerts
         if alert["severity"] == "HIGH"
@@ -82,6 +95,18 @@ def generate_json_report(results, alerts, timestamp):
         },
         "security_alerts": alerts
     }
+
+    if offenders and (offenders["ips"] or offenders["users"]):
+        report_data["top_offenders"] = {
+            "ips": [
+                {"ip": ip, "failed_logins": count}
+                for ip, count in offenders["ips"]
+            ],
+            "users": [
+                {"user": user, "failed_logins": count}
+                for user, count in offenders["users"]
+            ],
+        }
 
     config.REPORT_DIR.mkdir(exist_ok=True)
 

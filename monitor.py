@@ -3,10 +3,14 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from sentinelx.analysis import analyze_logs
+from sentinelx.analysis import analyze_logs, find_top_offenders
 from sentinelx.config import DEFAULT_LIVE_LOG, load_thresholds
 from sentinelx.detection import detect_threats
-from sentinelx.display import display_dashboard, display_thresholds
+from sentinelx.display import (
+    display_dashboard,
+    display_offenders,
+    display_thresholds,
+)
 from sentinelx.reports import (
     generate_json_report,
     generate_text_report,
@@ -92,17 +96,19 @@ def print_alerts(alerts):
 
 def finish(monitor, save_report):
     results, alerts = monitor.summary()
+    offenders = find_top_offenders(monitor.lines)
+
     display_dashboard(results, alerts)
+    display_offenders(offenders)
 
     if save_report:
         timestamp = make_timestamp()
-        text_file = generate_text_report(results, alerts, timestamp)
-        json_file = generate_json_report(results, alerts, timestamp)
+        text_file = generate_text_report(results, alerts, timestamp, offenders)
+        json_file = generate_json_report(results, alerts, timestamp, offenders)
 
         print("\n===== REPORT STATUS =====")
         print("[SUCCESS] Text report saved:", text_file.name)
         print("[SUCCESS] JSON report saved:", json_file.name)
-
 
 def run(monitor, interval, save_report):
     print("=" * 45)

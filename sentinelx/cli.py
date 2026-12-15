@@ -1,11 +1,19 @@
 import argparse
+import sys
 
-from .analysis import analyze_logs, filter_logs, read_logs
+from . import config
+from .analysis import (
+    analyze_logs,
+    filter_logs,
+    find_top_offenders,
+    read_logs,
+)
 from .config import load_thresholds
 from .detection import detect_threats
 from .display import (
     display_dashboard,
     display_filtered_logs,
+    display_offenders,
     display_thresholds,
     start_sentinelx,
 )
@@ -19,6 +27,10 @@ from .reports import (
 def parse_arguments():
     parser = argparse.ArgumentParser(
         description="SentinelX security log analyzer"
+    )
+    parser.add_argument(
+        "--file",
+        help="log file to analyze (default: data/sample_logs.txt)"
     )
     parser.add_argument(
         "--level",
@@ -40,11 +52,19 @@ def main():
 
     thresholds = load_thresholds()
 
-    logs = read_logs()
+    try:
+        logs = read_logs(args.file)
+    except FileNotFoundError:
+        missing = args.file or config.LOG_FILE
+        print(f"[ERROR] Log file not found: {missing}", file=sys.stderr)
+        raise SystemExit(1)
+
     results = analyze_logs(logs)
     alerts = detect_threats(results, thresholds, logs)
+    offenders = find_top_offenders(logs)
 
     display_dashboard(results, alerts)
+    display_offenders(offenders)
     display_thresholds(thresholds)
 
     if args.level or args.keyword:
@@ -53,8 +73,8 @@ def main():
 
     timestamp = make_timestamp()
 
-    text_file = generate_text_report(results, alerts, timestamp)
-    json_file = generate_json_report(results, alerts, timestamp)
+    text_file = generate_text_report(results, alerts, timestamp, offenders)
+    json_file = generate_json_report(results, alerts, timestamp, offenders)
 
     print("\n===== REPORT STATUS =====")
     print("[SUCCESS] Text report saved:", text_file.name)

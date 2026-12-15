@@ -60,7 +60,8 @@ def test_poll_missing_file(tmp_path):
 
 def test_poll_returns_only_new_lines(tmp_path):
     path = tmp_path / "live.txt"
-    path.write_bytes(THREE_EVENTS[:97])  # first two events only
+    first_two_events = b"".join(THREE_EVENTS.splitlines(keepends=True)[:2])
+    path.write_bytes(first_two_events)
     live = monitor.LiveMonitor(path, DEFAULT_THRESHOLDS)
 
     lines, alerts = live.poll()

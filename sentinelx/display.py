@@ -67,3 +67,19 @@ def display_filtered_logs(filtered, level, keyword):
         print("No matching events found.")
 
     print("Matches:", len(filtered))
+
+def display_offenders(offenders):
+    if not offenders or not (offenders["ips"] or offenders["users"]):
+        return
+
+    print("\n===== TOP FAILED LOGIN SOURCES =====")
+
+    if offenders["ips"]:
+        print("By IP address:")
+        for ip, count in offenders["ips"]:
+            print(f"  {ip}: {count}")
+
+    if offenders["users"]:
+        print("By username:")
+        for user, count in offenders["users"]:
+            print(f"  {user}: {count}")

@@ -7,15 +7,16 @@ from pathlib import Path
 from sentinelx.config import DEFAULT_LIVE_LOG
 
 NORMAL_EVENTS = [
-    ("INFO", "User login successful"),
-    ("INFO", "User logout successful"),
+    ("INFO", "User login successful user=alice ip=198.51.100.10"),
+    ("INFO", "User login successful user=bob ip=198.51.100.22"),
+    ("INFO", "User logout successful user=alice ip=198.51.100.10"),
     ("INFO", "System health check passed"),
     ("INFO", "Scheduled backup completed"),
 ]
 
 ATTACK_EVENTS = (
-    [("WARNING", "Failed login attempt")] * 5
-    + [("ERROR", "Unauthorized access detected")]
+    [("WARNING", "Failed login attempt user=admin ip=203.0.113.7")] * 5
+    + [("ERROR", "Unauthorized access detected user=admin ip=203.0.113.7")]
 )
 
 

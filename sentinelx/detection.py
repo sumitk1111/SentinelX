@@ -1,5 +1,5 @@
 from . import config
-from .analysis import find_failed_login_peak
+from .analysis import find_failed_login_peak, find_ip_bruteforce
 
 
 def get_status(alerts):
@@ -48,5 +48,19 @@ def detect_threats(results, thresholds=None, logs=None):
                     f"within {window} minutes"
                 )
             })
+
+        ip_peaks = find_ip_bruteforce(logs, window)
+
+        for ip, ip_peak in sorted(
+            ip_peaks.items(), key=lambda item: (-item[1], item[0])
+        ):
+            if ip_peak >= thresholds["spike_threshold"]:
+                alerts.append({
+                    "severity": "HIGH",
+                    "message": (
+                        f"Brute force from {ip}: {ip_peak} failed "
+                        f"logins within {window} minutes"
+                    )
+                })
 
     return alerts
