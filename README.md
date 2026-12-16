@@ -104,6 +104,6 @@ sentinelx/
 | 26 | Users and IP addresses, per-IP brute force detection |
 | 27 | Linux auth.log support (auto-detected, converted to SentinelX format) |
 ## Status
-Completed through Step 25.
+Completed through Step 27.
 
 Educational defensive security project.
