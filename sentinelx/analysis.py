@@ -8,8 +8,8 @@ FIELD_PATTERN = re.compile(r"\b(user|ip)=(\S+)")
 
 
 def read_logs(path=None):
-    with open(path or config.LOG_FILE, "r") as file:
-        return file.readlines()
+        with open(path or config.LOG_FILE, "r", errors="replace") as file:
+            return file.readlines()
 
 
 def parse_log_time(log):

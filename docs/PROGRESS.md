@@ -9,3 +9,5 @@
 - [x] Step 23: Automated tests (pytest)
 - [x] Step 24: Live log monitor and simulator
 - [x] Step 25: Modular package structure
+- [x] Step 26: Users and IP addresses, per-IP brute force detection
+- [x] Step 27: Linux auth.log support

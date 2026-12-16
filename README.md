@@ -11,6 +11,7 @@ A Python security log analyzer and mini SOC tool. It reads security logs, detect
 - Live log monitoring with a log simulator
 - Text and JSON reports with timestamped history
 - Automated tests (pytest)
+- Linux `auth.log` support (SSH logins, failures, sudo violations)
 
 ## Requirements
 Python 3.8 or newer. The GUI uses Tkinter, which ships with Python. Tests need pytest (`pip install pytest`).
@@ -25,6 +26,8 @@ python monitor.py                           # watch data/live_logs.txt live
 python monitor.py --save-report             # save reports when monitoring stops
 python simulate_logs.py --clear --attack    # write fake events (run in a second terminal)
 python -m pytest                            # run the tests
+python main.py --file data/auth_sample.log  # Linux auth.log (auto-detected)
+
 ```
 
 ## Detection Rules
@@ -98,7 +101,8 @@ sentinelx/
 | 23 | Automated tests (pytest) |
 | 24 | Live log monitor and log simulator |
 | 25 | Modular package structure |
-
+| 26 | Users and IP addresses, per-IP brute force detection |
+| 27 | Linux auth.log support (auto-detected, converted to SentinelX format) |
 ## Status
 Completed through Step 25.
 

@@ -9,6 +9,7 @@ from .analysis import (
     read_logs,
 )
 from .config import load_thresholds
+from .converter import convert_auth_log, looks_like_auth_log
 from .detection import detect_threats
 from .display import (
     display_dashboard,
@@ -31,6 +32,18 @@ def parse_arguments():
     parser.add_argument(
         "--file",
         help="log file to analyze (default: data/sample_logs.txt)"
+    )
+    parser.add_argument(
+        "--format",
+        dest="log_format",
+        choices=["auto", "sentinelx", "auth"],
+        default="auto",
+        help="log format: sentinelx, auth (Linux auth.log), or auto-detect"
+    )
+    parser.add_argument(
+        "--year",
+        type=int,
+        help="year for auth.log lines that have no year (default: current year)"
     )
     parser.add_argument(
         "--level",
@@ -58,6 +71,18 @@ def main():
         missing = args.file or config.LOG_FILE
         print(f"[ERROR] Log file not found: {missing}", file=sys.stderr)
         raise SystemExit(1)
+
+    log_format = args.log_format
+
+    if log_format == "auto":
+        log_format = "auth" if looks_like_auth_log(logs) else "sentinelx"
+
+    if log_format == "auth":
+        logs, skipped = convert_auth_log(logs, args.year)
+        print(
+            f"[INFO] auth.log format: {len(logs)} security events, "
+            f"{skipped} other lines skipped"
+        )
 
     results = analyze_logs(logs)
     alerts = detect_threats(results, thresholds, logs)
