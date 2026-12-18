@@ -2,7 +2,7 @@
 
 Educational Python 3 security log analyzer. Windows, VS Code, branch `main`. Only the standard library is used (pytest for tests).
 
-**Status:** Steps 1–25 complete and tested. Don't rewrite working features.
+**Status:** Steps 1–29 complete and tested. Don't rewrite working features.
 
 ## Layout
 - `sentinelx/config.py` — paths, `DEFAULT_THRESHOLDS`, `load_thresholds()`
@@ -21,6 +21,8 @@ Educational Python 3 security log analyzer. Windows, VS Code, branch `main`. Onl
 - Other modules read paths as `config.LOG_FILE`, `config.REPORT_DIR`, `config.CONFIG_FILE` at call time, so tests redirect them with `monkeypatch`.
 - Run `python -m pytest` before committing.
 - Live monitor data goes in `data/live_logs.txt` (generated, not committed).
+- Spike window is inclusive: an event exactly N minutes after the first still counts.
+- ISO auth.log timestamps are normalized to UTC; syslog-style ones are used as written.
 
 ## Preferences
 Short docs, simple explanations, full files when useful, test before marking done.

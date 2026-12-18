@@ -11,3 +11,4 @@
 - [x] Step 25: Modular package structure
 - [x] Step 26: Users and IP addresses, per-IP brute force detection
 - [x] Step 27: Linux auth.log support
+- [x] Step 28: Timezone normalization and window boundary tests

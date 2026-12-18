@@ -52,6 +52,8 @@ Each run saves `reports/security_report_<YYYYMMDD_HHMMSS>.txt` and `.json`.
 ```
 Date, time, level (INFO / WARNING / ERROR), then the message.
 
+`auth.log` lines with ISO timestamps and a timezone offset (like `+05:30`) are converted to UTC so events from different zones line up. Classic syslog timestamps have no timezone and are used as written.
+
 ## Project Structure
 ```text
 sentinelx/
@@ -103,7 +105,8 @@ sentinelx/
 | 25 | Modular package structure |
 | 26 | Users and IP addresses, per-IP brute force detection |
 | 27 | Linux auth.log support (auto-detected, converted to SentinelX format) |
+| 28 | Timezone normalization (UTC) and spike window boundary tests |
 ## Status
-Completed through Step 27.
+Completed through Step 28.
 
 Educational defensive security project.

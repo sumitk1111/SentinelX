@@ -1,5 +1,5 @@
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 MONTHS = {
     name: number
@@ -16,7 +16,7 @@ SYSLOG_HEADER = re.compile(
 
 ISO_HEADER = re.compile(
     r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2}:\d{2})"
-    r"(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?\s+\S+\s+(.*)$"
+    r"(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})?\s+\S+\s+(.*)$"
 )
 
 FAILED_PATTERN = re.compile(
@@ -51,6 +51,33 @@ def build_time(year, month, day, clock):
         return None
 
 
+def to_utc(timestamp, offset):
+    """Convert a local time with a UTC offset (like +05:30) to UTC.
+
+    No offset, or Z, means the time is returned unchanged.
+    Returns None for an impossible offset.
+    """
+    if not offset or offset == "Z":
+        return timestamp
+
+    digits = offset[1:].replace(":", "")
+    hours = int(digits[:2])
+    minutes = int(digits[2:])
+
+    if hours > 14 or minutes > 59:
+        return None
+
+    delta = timedelta(hours=hours, minutes=minutes)
+
+    try:
+        if offset[0] == "+":
+            return timestamp - delta
+
+        return timestamp + delta
+    except OverflowError:
+        return None
+
+
 def translate_message(message):
     match = FAILED_PATTERN.search(message)
     if match:
@@ -78,6 +105,9 @@ def convert_auth_log(lines, year=None):
 
     Returns (converted_lines, skipped_count). Blank lines are ignored;
     every other line that is not a security event counts as skipped.
+
+    ISO timestamps with a UTC offset are converted to UTC. Classic syslog
+    timestamps have no zone and are used as written.
     """
     if year is None:
         year = datetime.now().year
@@ -124,7 +154,11 @@ def convert_auth_log(lines, year=None):
                 int(match.group(3)),
                 match.group(4),
             )
-            message = match.group(5)
+
+            if timestamp is not None:
+                timestamp = to_utc(timestamp, match.group(5))
+
+            message = match.group(6)
 
         if timestamp is None:
             skipped += 1

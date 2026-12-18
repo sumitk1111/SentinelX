@@ -1,16 +1,16 @@
 {
     "project": "SentinelX",
-    "report_generated": "2026-12-16T22:09:51",
+    "report_generated": "2026-12-18T18:40:21",
     "system_status": "CRITICAL",
     "log_analysis": {
-        "total": 6,
-        "info": 2,
+        "total": 3,
+        "info": 0,
         "warning": 3,
-        "error": 1,
+        "error": 0,
         "failed_logins": 3,
-        "unauthorized": 1,
-        "successful_logins": 1,
-        "logouts": 1
+        "unauthorized": 0,
+        "successful_logins": 0,
+        "logouts": 0
     },
     "alert_summary": {
         "total_alerts": 3,
@@ -24,11 +24,25 @@
         },
         {
             "severity": "HIGH",
-            "message": "Unauthorized access activity detected"
+            "message": "Failed login spike: 3 failed logins within 5 minutes"
         },
         {
             "severity": "HIGH",
-            "message": "Failed login spike: 3 failed logins within 5 minutes"
+            "message": "Brute force from 203.0.113.7: 3 failed logins within 5 minutes"
         }
-    ]
+    ],
+    "top_offenders": {
+        "ips": [
+            {
+                "ip": "203.0.113.7",
+                "failed_logins": 3
+            }
+        ],
+        "users": [
+            {
+                "user": "root",
+                "failed_logins": 3
+            }
+        ]
+    }
 }

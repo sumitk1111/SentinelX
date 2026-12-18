@@ -3,21 +3,27 @@
           SENTINELX SECURITY REPORT
 ========================================
 
-Generated: 2026-12-16 22:09:51
+Generated: 2026-12-18 18:40:21
 
 LOG ANALYSIS
-Total logs: 6
-INFO: 2
+Total logs: 3
+INFO: 0
 WARNING: 3
-ERROR: 1
+ERROR: 0
 
 USER ACTIVITY
-Successful logins: 1
+Successful logins: 0
 Failed logins: 3
-Logouts: 1
-Unauthorized events: 1
+Logouts: 0
+Unauthorized events: 0
 
 SECURITY ALERTS
 [MEDIUM] Repeated failed login attempts detected
-[HIGH] Unauthorized access activity detected
 [HIGH] Failed login spike: 3 failed logins within 5 minutes
+[HIGH] Brute force from 203.0.113.7: 3 failed logins within 5 minutes
+
+TOP FAILED LOGIN SOURCES
+By IP address:
+  203.0.113.7: 3
+By username:
+  root: 3
