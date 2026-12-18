@@ -106,7 +106,8 @@ sentinelx/
 | 26 | Users and IP addresses, per-IP brute force detection |
 | 27 | Linux auth.log support (auto-detected, converted to SentinelX format) |
 | 28 | Timezone normalization (UTC) and spike window boundary tests |
+| 29 | Normalize auth.log ISO timestamps to UTC, add window boundary tests |
 ## Status
-Completed through Step 28.
+Completed through Step 29.
 
 Educational defensive security project.
